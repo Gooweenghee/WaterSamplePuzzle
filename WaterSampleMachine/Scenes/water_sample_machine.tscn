@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://dkru33g3hrfp4"]
+[gd_scene load_steps=59 format=3 uid="uid://dkru33g3hrfp4"]
 
 [ext_resource type="Script" uid="uid://6c0w7phprh7d" path="res://WaterSampleMachine/Scripts/water_sample_machine.gd" id="1_ls6fq"]
 [ext_resource type="Texture2D" uid="uid://tmfj8s6i4ylf" path="res://WaterSampleMachine/Images/R50605.JPG" id="1_po4pj"]
@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://cepgmc18pccst" path="res://WaterSampleMachine/Sounds/wheel_turn.wav" id="5_pdv4a"]
 [ext_resource type="Script" uid="uid://c4was5qi2sps2" path="res://WaterSampleMachine/Scripts/line_cube.gd" id="6_8tr74"]
 [ext_resource type="PackedScene" uid="uid://e0udi77fl2c2" path="res://WaterSampleMachine/Models/Water Sample Machine.glb" id="6_pdv4a"]
+[ext_resource type="Texture2D" uid="uid://wnk4b02hiuoc" path="res://WaterSampleMachine/Images/dsmplr.png" id="8_a1pam"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pdv4a"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -19,6 +20,12 @@ sky_material = SubResource("ProceduralSkyMaterial_pdv4a")
 background_mode = 2
 sky = SubResource("Sky_6d5u8")
 tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owf8a"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fpyur"]
+material = SubResource("StandardMaterial3D_owf8a")
 
 [sub_resource type="GDScript" id="GDScript_fpyur"]
 script/source = "extends Node3D 
@@ -33,7 +40,7 @@ func _move(direction):
 	rotations = posmod(rotations + direction, 16)
 	var tween = create_tween()
 	tween.tween_property(self, 'position:x', position.x + direction, .2)
-	tween.parallel().tween_callback($\"../WheelSound\".play)
+	tween.parallel().tween_callback($\"../../WheelSound\".play)
 	tween.tween_callback((func(): parent.can_press = true))
 
 func _process(delta: float) -> void:
@@ -187,11 +194,12 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_nr8gq"]
 material = SubResource("StandardMaterial3D_w3k7g")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owf8a"]
-albedo_color = Color(0, 0, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1pam"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.509804)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fpyur"]
-material = SubResource("StandardMaterial3D_owf8a")
+[sub_resource type="BoxMesh" id="BoxMesh_f3msa"]
+material = SubResource("StandardMaterial3D_a1pam")
 
 [node name="WaterSampleMachine" type="Node3D"]
 script = ExtResource("1_ls6fq")
@@ -206,10 +214,16 @@ transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75
 shadow_enabled = true
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
-transform = Transform3D(0.782088, 0, 0, 0, 0.782088, 0, 0, 0, 0.782088, -0.0945662, 0.0108098, 0.82997)
+transform = Transform3D(10.0958, 0, 0, 0, 10.0958, 0, 0, 0, 10.0958, -0.657653, 0.0751759, 5.77196)
 visible = false
 modulate = Color(1, 1, 1, 0.545098)
 texture = ExtResource("1_po4pj")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(6.30295, 0, 0, 0, 6.30295, 0, 0, 0, 6.30295, -0.625202, 0.178629, 3.40615)
+visible = false
+modulate = Color(1, 1, 1, 0.545098)
+texture = ExtResource("8_a1pam")
 
 [node name="BeepHighSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_ndu80")
@@ -224,140 +238,6 @@ stream = ExtResource("3_ls6fq")
 [node name="WheelSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_pdv4a")
 
-[node name="LineA" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = SubResource("GDScript_fpyur")
-
-[node name="line_a_cube0" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
-mesh = SubResource("BoxMesh_pdv4a")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube1" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1.54393)
-mesh = SubResource("BoxMesh_owf8a")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube2" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
-mesh = SubResource("BoxMesh_v4q1n")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube3" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1.54393)
-mesh = SubResource("BoxMesh_2ri6f")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube4" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.54393)
-mesh = SubResource("BoxMesh_3txhg")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube5" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
-mesh = SubResource("BoxMesh_ovxyh")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube6" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1.54393)
-mesh = SubResource("BoxMesh_gmsle")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube7" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1.54393)
-mesh = SubResource("BoxMesh_26rfj")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube8" type="MeshInstance3D" parent="LineA"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
-mesh = SubResource("BoxMesh_0m2im")
-skeleton = NodePath("../..")
-script = ExtResource("6_8tr74")
-
-[node name="LineB" type="Node3D" parent="."]
-
-[node name="line_a_cube0" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
-mesh = SubResource("BoxMesh_d3qy1")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube1" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
-mesh = SubResource("BoxMesh_sdc62")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube2" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.54393)
-mesh = SubResource("BoxMesh_8xc83")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube3" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.54393)
-mesh = SubResource("BoxMesh_1duh2")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube4" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
-mesh = SubResource("BoxMesh_7tgo2")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube5" type="MeshInstance3D" parent="LineB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
-mesh = SubResource("BoxMesh_7si0m")
-skeleton = NodePath("../../..")
-script = ExtResource("6_8tr74")
-
-[node name="LineC" type="Node3D" parent="."]
-
-[node name="line_a_cube0" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1, 1.54393)
-mesh = SubResource("BoxMesh_kltci")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube1" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1, 1.54393)
-mesh = SubResource("BoxMesh_oyyt0")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube2" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 1.54393)
-mesh = SubResource("BoxMesh_3ffsm")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube3" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 1.54393)
-mesh = SubResource("BoxMesh_68fwx")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube4" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -1, 1.54393)
-mesh = SubResource("BoxMesh_q10su")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
-[node name="line_a_cube5" type="MeshInstance3D" parent="LineC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 1.54393)
-mesh = SubResource("BoxMesh_nr8gq")
-skeleton = NodePath("../../../..")
-script = ExtResource("6_8tr74")
-
 [node name="StartLine" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 13.65, 0, 0, 0, 1, -8, 0, 2)
 mesh = SubResource("BoxMesh_fpyur")
@@ -367,6 +247,662 @@ transform = Transform3D(1, 0, 0, 0, 13.65, 0, 0, 0, 1, 9, 0, 2)
 mesh = SubResource("BoxMesh_fpyur")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.366409, -0.0494251, 12.3867)
+size = 29.625
 
 [node name="Water Sample Machine" parent="." instance=ExtResource("6_pdv4a")]
+transform = Transform3D(12.9088, 0, 0, 0, 12.9088, 0, 0, 0, 12.9088, 0.563087, -0.0643661, -4.94199)
+
+[node name="Lines" type="Node3D" parent="."]
+transform = Transform3D(1.54515, 0, 0, 0, 1.16404, 0, 0, 0, 1.16404, 6.54528, 0.970385, -5.69754)
+
+[node name="LineA" type="Node3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158787, 0.51621, 0)
+script = SubResource("GDScript_fpyur")
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
+mesh = SubResource("BoxMesh_pdv4a")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1.54393)
+mesh = SubResource("BoxMesh_owf8a")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
+mesh = SubResource("BoxMesh_v4q1n")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1.54393)
+mesh = SubResource("BoxMesh_2ri6f")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.54393)
+mesh = SubResource("BoxMesh_3txhg")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
+mesh = SubResource("BoxMesh_ovxyh")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube6" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1.54393)
+mesh = SubResource("BoxMesh_gmsle")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube7" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1.54393)
+mesh = SubResource("BoxMesh_26rfj")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube8" type="MeshInstance3D" parent="Lines/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
+mesh = SubResource("BoxMesh_0m2im")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="LineB" type="Node3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158578, -0.483009, 0)
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
+mesh = SubResource("BoxMesh_d3qy1")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
+mesh = SubResource("BoxMesh_sdc62")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.54393)
+mesh = SubResource("BoxMesh_8xc83")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.54393)
+mesh = SubResource("BoxMesh_1duh2")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
+mesh = SubResource("BoxMesh_7tgo2")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
+mesh = SubResource("BoxMesh_7si0m")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="LineC" type="Node3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158578, -0.483009, 0)
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1, 1.54393)
+mesh = SubResource("BoxMesh_kltci")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1, 1.54393)
+mesh = SubResource("BoxMesh_oyyt0")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 1.54393)
+mesh = SubResource("BoxMesh_3ffsm")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 1.54393)
+mesh = SubResource("BoxMesh_68fwx")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -1, 1.54393)
+mesh = SubResource("BoxMesh_q10su")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 1.54393)
+mesh = SubResource("BoxMesh_nr8gq")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="VLines" type="Node3D" parent="."]
+transform = Transform3D(1.54515, 0, 0, 0, 1.16404, 0, 0, 0, 1.16404, 6.54528, 0.970385, -5.69754)
+
+[node name="VLine" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -7.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -5.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -3.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -1.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine5" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 0.498654, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine6" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 2.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine7" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 4.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine8" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 6.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine9" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 8.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine10" type="MeshInstance3D" parent="VLines"]
+transform = Transform3D(-4.37114e-09, -16.1268, 0, 0.1, -7.04923e-07, 0, 0, 0, 0.0120679, 0.511223, -2.00653, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="Lines2" type="Node3D" parent="."]
+transform = Transform3D(1.48012, 0, 0, 0, 1.3718, 0, 0, 0, 1.3718, 7.0317, 12.0661, -6.36378)
+
+[node name="LineA" type="Node3D" parent="Lines2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158787, 0.51621, 0)
+script = SubResource("GDScript_fpyur")
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
+mesh = SubResource("BoxMesh_pdv4a")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1.54393)
+mesh = SubResource("BoxMesh_owf8a")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
+mesh = SubResource("BoxMesh_v4q1n")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1.54393)
+mesh = SubResource("BoxMesh_2ri6f")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.54393)
+mesh = SubResource("BoxMesh_3txhg")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
+mesh = SubResource("BoxMesh_ovxyh")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube6" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1.54393)
+mesh = SubResource("BoxMesh_gmsle")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube7" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1.54393)
+mesh = SubResource("BoxMesh_26rfj")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube8" type="MeshInstance3D" parent="Lines2/LineA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
+mesh = SubResource("BoxMesh_0m2im")
+skeleton = NodePath("../../..")
+script = ExtResource("6_8tr74")
+
+[node name="LineB" type="Node3D" parent="Lines2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158578, -0.483009, 0)
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.54393)
+mesh = SubResource("BoxMesh_d3qy1")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.54393)
+mesh = SubResource("BoxMesh_sdc62")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1.54393)
+mesh = SubResource("BoxMesh_8xc83")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.54393)
+mesh = SubResource("BoxMesh_1duh2")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.54393)
+mesh = SubResource("BoxMesh_7tgo2")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines2/LineB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1.54393)
+mesh = SubResource("BoxMesh_7si0m")
+skeleton = NodePath("../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="LineC" type="Node3D" parent="Lines2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000158578, -0.483009, 0)
+
+[node name="line_a_cube0" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1, 1.54393)
+mesh = SubResource("BoxMesh_kltci")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube1" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1, 1.54393)
+mesh = SubResource("BoxMesh_oyyt0")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube2" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 1.54393)
+mesh = SubResource("BoxMesh_3ffsm")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube3" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 1.54393)
+mesh = SubResource("BoxMesh_68fwx")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube4" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -1, 1.54393)
+mesh = SubResource("BoxMesh_q10su")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="line_a_cube5" type="MeshInstance3D" parent="Lines2/LineC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 1.54393)
+mesh = SubResource("BoxMesh_nr8gq")
+skeleton = NodePath("../../../../..")
+script = ExtResource("6_8tr74")
+
+[node name="VLines2" type="Node3D" parent="."]
+transform = Transform3D(1.48012, 0, 0, 0, 1.3718, 0, 0, 0, 1.3718, 7.0317, 12.0661, -6.36378)
+
+[node name="VLine" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -7.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -5.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine2"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -3.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine3"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, -1.50135, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine4"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine5" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 0.498654, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine5"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine6" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 2.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine6"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine7" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 4.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine7"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine8" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 6.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine8"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine9" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(0.1, 0, 0, 0, 3.14418, 0, 0, 0, 0.0120679, 8.49865, -0.486232, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../..")
+
+[node name="VLine2" type="MeshInstance3D" parent="VLines2/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.484326, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine3" type="MeshInstance3D" parent="VLines2/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, 0.153928, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine4" type="MeshInstance3D" parent="VLines2/VLine9"]
+transform = Transform3D(-4.37114e-08, 4.16086, 0, -0.0318048, -5.78456e-09, 0, 0, 0, 1, 0, -0.163187, 0)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")
+
+[node name="VLine10" type="MeshInstance3D" parent="VLines2"]
+transform = Transform3D(-4.37114e-09, -16.1268, 0, 0.1, -7.04923e-07, 0, 0, 0, 0.0120679, 0.511223, -2.00653, 2.05369)
+mesh = SubResource("BoxMesh_f3msa")
+skeleton = NodePath("../../..")

@@ -14,10 +14,10 @@ func _input(event: InputEvent) -> void:
 	if not can_press:
 		return
 	if event.is_action_pressed('arrow_right'):
-		$LineA._move(1)
-		print($LineA.rotations)
+		$Lines/LineA._move(1)
+		print($Lines/LineA.rotations)
 		
 	if event.is_action_pressed('arrow_left'):
-		$LineA._move(-1)
-		print($LineA.rotations)
+		$Lines/LineA._move(-1)
+		print($Lines/LineA.rotations)
 		
