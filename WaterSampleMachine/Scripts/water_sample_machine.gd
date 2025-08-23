@@ -7,7 +7,6 @@ var layout = [
 [a, b, a, b, a, a, b, b, a, b, b, b, b, b, a, b],
 [b, b, a, b, a, b, b, b, a, a, b, b, a, b, a, b]
 ]
-
 var can_press = true
 
 func _input(event: InputEvent) -> void:
