@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4lmh7lopp56v"]
+
+[ext_resource type="Script" uid="uid://cwq4vkrcaw2kv" path="res://Files/Scripts/cube.gd" id="1_p3pjk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tr74"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p3pjk"]
+material = SubResource("StandardMaterial3D_8tr74")
+
+[node name="Cube" type="MeshInstance3D"]
+transform = Transform3D(0.11459, 0, 0, 0, 0.11459, 0, 0, 0, 0.11459, 0.000228882, -0.00500488, 0.00219727)
+mesh = SubResource("BoxMesh_p3pjk")
+script = ExtResource("1_p3pjk")

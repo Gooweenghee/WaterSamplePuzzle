@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyr5y3eo3gvi8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spgbv"]
+albedo_color = Color(1, 0.639216, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_55b5m"]
+material = SubResource("StandardMaterial3D_spgbv")
+bottom_radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xb8p"]
+transparency = 1
+albedo_color = Color(0.631373, 1, 1, 0.403922)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_skoln"]
+material = SubResource("StandardMaterial3D_3xb8p")
+
+[node name="Sample" type="Node3D"]
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.15377, 0, 0, 0, 0.350548, 0, 0, 0, 1.15377, 0, 1.36704, 0)
+mesh = SubResource("CylinderMesh_55b5m")
+
+[node name="OuterShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.6757, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_skoln")
+
+[node name="InnerShell" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.871234, 0, 0, 0, 1.5854, 0, 0, 0, 0.871234, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_skoln")
